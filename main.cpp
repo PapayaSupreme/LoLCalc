@@ -73,6 +73,7 @@ int main() {
         std::println("2. Buy items and gain Press The Attack");
         std::println("3. Test the three damage types");
         std::println("4. Record the time of 1,000,000 attacks");
+        std::println("5. Heal Vayne to full HP");
         std::println("0. EXIT");
         std::print("Choose an option: ");
 
@@ -130,6 +131,10 @@ int main() {
                              static_cast<double>(total_ns) / ITERS);
                 break;
             }
+            case 5:
+                vayne.addCurrentHP(vayne.getMaxHP() - vayne.getCurrentHP());
+                std::println("Vayne is back to {} HP.", vayne.getCurrentHP());
+                break;
 
             case 0:
                 quit = true;
